@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cubo 3D – Ramo/Video en 4 caras</title>
+<style>
+  :root{
+    --bg:#07131c;
+    --size: 340px;
+    --radius: 18px;
+    --accent:#ffd54d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+    background:
+      radial-gradient(1200px 40% at 50% 110%, #0b2e1e 0%, transparent 60%),
+      radial-gradient(1000px 50% at 50% -10%, #0d2031 0%, transparent 60%),
+      var(--bg);
+    color:#eaf6ff;
+    overflow-x:hidden;
+  }
+  .sky{position:fixed; inset:0; pointer-events:none; opacity:.55;
+    background:
+      radial-gradient(2px 2px at 10% 20%, #bdfc7a 30%, transparent 32%) repeat,
+      radial-gradient(2px 2px at 30% 70%, #bdfc7a 30%, transparent 32%) repeat,
+      radial-gradient(2px 2px at 70% 30%, #c6ffd0 30%, transparent 32%) repeat,
+      radial-gradient(1px 1px at 80% 60%, #eaff9b 40%, transparent 42%) repeat,
+      radial-gradient(1px 1px at 45% 45%, #d5ffb0 40%, transparent 42%) repeat;
+    background-size: 250px 250px, 320px 320px, 280px 280px, 360px 360px, 300px 300px;
+    filter: drop-shadow(0 0 2px #eaff9b55);
+  }
+  .banner{
+    position:relative; left:50%; transform:translateX(-50%);
+    margin:26px auto 14px; display:inline-block;
+    background:var(--accent); color:#161616; font-weight:900;
+    font-size:clamp(18px, 2.6vw, 30px); padding:.55rem 1.25rem;
+    border-radius:12px; box-shadow:0 8px 0 #e3be3d, 0 10px 24px #0008;
+  }
+  .scene{perspective: 1200px; perspective-origin: 50% 40%;
+    min-height: 68vh; display:flex; justify-content:center; align-items:center; position:relative;}
+  .hint{position:absolute; width:100%; top:-14px; text-align:center; font-size:12px; opacity:.6}
+
+  .stage{width:var(--size); height:var(--size); position:relative; transform-style:preserve-3d;
+    transition: transform .25s ease-out; will-change: transform;}
+
+  .cube{position:absolute; inset:0; transform-style:preserve-3d}
+  .face{position:absolute; inset:0; width:100%; height:100%;
+    background:linear-gradient(165deg,#0e1a2a,#0a1422);
+    border-radius:var(--radius);
+    box-shadow:inset 0 0 0 1px #22324688, 0 12px 30px #000a;}
+  .front { transform: translateZ(calc(var(--size)/2)); }
+  .back  { transform: rotateY(180deg) translateZ(calc(var(--size)/2)); }
+  .right { transform: rotateY(90deg)  translateZ(calc(var(--size)/2)); }
+  .left  { transform: rotateY(-90deg) translateZ(calc(var(--size)/2)); }
+  .top   { transform: rotateX(90deg)  translateZ(calc(var(--size)/2)); }
+  .bottom{ transform: rotateX(-90deg) translateZ(calc(var(--size)/2)); }
+
+  /* portada imagen ramo en 4 caras */
+  .cover{
+    position:absolute; inset:16px; border-radius:22px;
+    background:#08121d url('ramo-de-10-girasoles.png') center/contain no-repeat;
+    box-shadow: inset 0 0 0 4px #0008, 0 10px 26px #0009;
+    opacity:1; transition: opacity .35s ease;
+  }
+
+  /* planos de video en 4 caras (superpuestos a las portadas) */
+  .video-plane{
+    position:absolute; inset:16px; border-radius:22px; overflow:hidden;
+    transform: translateZ(1px);
+    display:grid; place-items:center;
+    opacity:0; transition: opacity .35s ease .05s;
+    box-shadow: 0 10px 26px #000a;
+  }
+  .video-plane video{
+    width:100%; height:100%; object-fit:cover; background:#000; border-radius:inherit;
+  }
+
+  /* estado abierto: esconder portadas y mostrar los videos */
+  .cube.open .cover{ opacity:0 }
+  .cube.open .video-plane{ opacity:1 }
+
+  .controls{display:flex; gap:12px; justify-content:center; margin:22px 0 46px;}
+  .btn{
+    background: var(--accent); color:#1c1c1c; border:1px solid #f0c13b;
+    padding:.7rem 1.2rem; border-radius:10px; font-weight:800; cursor:pointer;
+    box-shadow: 0 8px 0 #e3be3d, 0 10px 22px #0008;
+    transition: transform .06s ease, box-shadow .2s ease;
+  }
+  .btn:active{ transform: translateY(2px); box-shadow: 0 6px 0 #e3be3d, 0 8px 18px #0007; }
+
+  @media (max-width:560px){ :root{ --size: 78vw; } }
+</style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="banner">mira sofi flores para vos, abrilo pa la cancion</div>
+
+  <section class="scene">
+    <div class="stage" id="stage" aria-label="Cubo 3D; arrastra para rotar">
+      <div class="hint">arrastra para rotar</div>
+
+      <div class="cube" id="cube">
+        <!-- Frente -->
+        <div class="face front">
+          <div class="cover"></div>
+          <div class="video-plane">
+            <video id="video-front" preload="auto" playsinline>
+              <source src="Coldplay - Yellow (Official Video).mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+        <!-- Derecha -->
+        <div class="face right">
+          <div class="cover"></div>
+          <div class="video-plane">
+            <video id="video-right" preload="auto" playsinline>
+              <source src="Coldplay - Yellow (Official Video).mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+        <!-- Atrás -->
+        <div class="face back">
+          <div class="cover"></div>
+          <div class="video-plane">
+            <video id="video-back" preload="auto" playsinline>
+              <source src="Coldplay - Yellow (Official Video).mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+        <!-- Izquierda -->
+        <div class="face left">
+          <div class="cover"></div>
+          <div class="video-plane">
+            <video id="video-left" preload="auto" playsinline>
+              <source src="Coldplay - Yellow (Official Video).mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+
+        <!-- Tapa superior/inferior -->
+        <div class="face top"></div>
+        <div class="face bottom"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button class="btn" id="openBtn">Abrir</button>
+    <button class="btn" id="closeBtn">Cerrar</button>
+    <button class="btn" id="centerBtn">Centrar</button>
+  </div>
+
+<script>
+  // -------- Rotación por arrastre ----------
+  const stage = document.getElementById('stage');
+  let rotX = -12, rotY = -18, dragging=false, lastX=0, lastY=0;
+  const apply = () => stage.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+  apply();
+  const start = (x,y)=>{ dragging=true; lastX=x; lastY=y; };
+  const move  = (x,y)=>{
+    if(!dragging) return;
+    const dx=x-lastX, dy=y-lastY;
+    rotY += dx*0.35; rotX -= dy*0.35;
+    rotX = Math.max(-80, Math.min(80, rotX));
+    apply(); lastX=x; lastY=y;
+  };
+  const end = ()=> dragging=false;
+  stage.addEventListener('mousedown', e=> start(e.clientX, e.clientY));
+  window.addEventListener('mousemove', e=> move(e.clientX, e.clientY));
+  window.addEventListener('mouseup', end);
+  stage.addEventListener('touchstart', e=>{ const t=e.touches[0]; start(t.clientX, t.clientY); }, {passive:true});
+  window.addEventListener('touchmove',  e=>{ const t=e.touches[0]; move(t.clientX, t.clientY); }, {passive:true});
+  window.addEventListener('touchend', end);
+
+  // -------- Video en 4 caras (sincronizado) ----------
+  const cube = document.getElementById('cube');
+  const vFront = document.getElementById('video-front'); // maestro
+  const vRight = document.getElementById('video-right');
+  const vBack  = document.getElementById('video-back');
+  const vLeft  = document.getElementById('video-left');
+  const videos = [vFront, vRight, vBack, vLeft];
+
+  videos.forEach(v => { v.muted = true; v.playsInline = true; v.preload='auto'; });
+
+  function playAll(){
+    vFront.muted = false;
+    const t = vFront.currentTime || 0;
+    [vRight, vBack, vLeft].forEach(v => { try{ v.currentTime = t; }catch(e){} });
+    videos.forEach(v => v.play().catch(()=>{}));
+  }
+  function pauseAll(){ videos.forEach(v => v.pause()); }
+
+  vFront.addEventListener('timeupdate', ()=>{
+    const t = vFront.currentTime;
+    [vRight, vBack, vLeft].forEach(v=>{
+      if(Math.abs(v.currentTime - t) > 0.12){
+        try{ v.currentTime = t; }catch(e){}
+      }
+      if(v.playbackRate !== vFront.playbackRate) v.playbackRate = vFront.playbackRate;
+    });
+  });
+
+  // -------- Controles ----------
+  const openBtn  = document.getElementById('openBtn');
+  const closeBtn = document.getElementById('closeBtn');
+  const centerBtn= document.getElementById('centerBtn');
+  let isOpen = false;
+
+  function openCube(){
+    if(isOpen) return;
+    isOpen = true;
+    cube.classList.add('open');
+    vFront.currentTime = 0;
+    playAll();
+  }
+  function closeCube(){
+    if(!isOpen) return;
+    isOpen = false;
+    cube.classList.remove('open');
+    pauseAll();
+  }
+  function centerCube(){ rotX=-12; rotY=-18; apply(); }
+
+  openBtn.addEventListener('click', openCube);
+  closeBtn.addEventListener('click', closeCube);
+  centerBtn.addEventListener('click', centerCube);
+
+  window.addEventListener('keydown', (e)=>{
+    if(e.code==='Space'){ e.preventDefault(); isOpen ? closeCube() : openCube(); }
+  });
+</script>
+</body>
+</html>

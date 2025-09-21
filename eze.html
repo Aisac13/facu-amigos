@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Flores amarillas arriba</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  html,body{height:100%;margin:0}
+  body{
+    background:
+      radial-gradient(1200px 500px at 50% -200px, #12222a 0%, transparent 60%),
+      radial-gradient(1200px 500px at 50% 110%, #12222a 0%, transparent 60%),
+      linear-gradient(180deg,#0b0f14,#0f1c22);
+    display:grid; place-items:center; overflow:hidden; position:relative;
+    color:#fff;
+  }
+  .stars{
+    position:absolute; inset:0; pointer-events:none; opacity:.45;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, #1f3d3a 50%, transparent 51%),
+      radial-gradient(1px 1px at 25% 80%, #1f3d3a 50%, transparent 51%),
+      radial-gradient(1px 1px at 45% 50%, #1f3d3a 50%, transparent 51%),
+      radial-gradient(1px 1px at 70% 30%, #1f3d3a 50%, transparent 51%),
+      radial-gradient(1px 1px at 85% 70%, #1f3d3a 50%, transparent 51%),
+      radial-gradient(1px 1px at 60% 85%, #1f3d3a 50%, transparent 51%);
+    animation: twinkle 6s ease-in-out infinite;
+    filter: blur(.2px);
+  }
+  @keyframes twinkle{ 0%,100%{opacity:.25; filter:blur(.2px)} 50%{opacity:.6; filter:blur(.6px)} }
+
+  .banner{
+    position:absolute; top:18px; left:50%; transform:translateX(-50%);
+    font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+    font-size: clamp(20px, 4vw, 40px);
+    font-weight:900;
+    letter-spacing:.5px;
+    text-align:center;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(255,230,0,.18), rgba(255,230,0,.05));
+    border: 1px solid rgba(255,230,0,.22);
+    box-shadow: 0 6px 30px rgba(255,230,0,.08), inset 0 0 30px rgba(255,230,0,.06);
+    text-shadow: 0 2px 10px rgba(255,230,0,.25);
+    color:#fff8bf;
+    user-select:none;
+    pointer-events:none;
+  }
+
+  .frame{ width:min(96vw, 820px); filter:drop-shadow(0 40px 40px rgba(0,0,0,.45)); margin-top:50px; }
+  #pane{ width:100%; height:auto; display:block; }
+  .debug-path{ visibility:hidden; }
+  .mute{
+    position:fixed; right:14px; bottom:14px;
+    background:#ffd84d; color:#1d1d1d; font-weight:800;
+    border:none; border-radius:10px; padding:.6rem .9rem; cursor:pointer;
+    box-shadow:0 8px 18px #0008;
+  }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="banner">fokin chorro de flores para ti mi fren</div>
+
+  <div class="frame">
+    <svg id="pane" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 450" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <g id="flower">
+          <defs>
+            <style>
+              circle  { fill:#f6a800; stroke:#86c06a; stroke-width:0.6 }
+              ellipse { fill:#ffd84d;  stroke:#f3c32d; stroke-width:0.6 }
+            </style>
+            <g id="blatt">
+              <ellipse cx="0" cy="0" rx="9" ry="13" transform="translate(0,12)"/>
+            </g>
+          </defs>
+          <use href="#blatt"/>
+          <use href="#blatt" transform="rotate(72)"/>
+          <use href="#blatt" transform="rotate(144)"/>
+          <use href="#blatt" transform="rotate(216)"/>
+          <use href="#blatt" transform="rotate(288)"/>
+          <circle cx="0" cy="0" r="4"/>
+        </g>
+      </defs>
+
+      <style>
+        path { stroke:#333; stroke-width:0.2; stroke-linecap:round; fill:none }
+        use  { will-change: opacity }
+      </style>
+
+      <path id="pfad-template" class="debug-path" d=""/>
+      <use id="objekt-template" width="70" height="70" href="#flower">
+        <animateMotion repeatCount="indefinite" fill="remove"/>
+        <animate attributeName="fill" attributeType="CSS"
+                 values="#ffd84d; #fff39c; #ffc400" repeatCount="indefinite" fill="remove"/>
+        <animate attributeName="opacity" values="0.1;1;0.6" repeatCount="indefinite" fill="remove"/>
+        <animateTransform attributeName="transform" type="scale" from="1" to="0"
+                          repeatCount="indefinite" fill="remove"/>
+      </use>
+    </svg>
+  </div>
+
+  <!-- AUDIO DE FONDO: usa tu video como fuente -->
+  <audio id="bgm" src="Avril 14th.mp4" preload="auto" loop></audio>
+  <button class="mute" id="muteBtn" aria-pressed="false">🔊 Audio</button>
+
+<script>
+(function(){
+  Math.rnd = function(min, max){
+    const lo = Math.min(min, max);
+    return Math.random() * (Math.max(min, max) - lo) + lo;
+  };
+
+  const CENTER_X = 225;
+  const CENTER_Y = 140;
+
+  function spline(x, y, minR, maxR){
+    const alpha = Math.rnd(0, Math.PI*2);
+    const mtx = Math.rnd(minR, maxR);
+    const mty = Math.rnd(minR, maxR/1.4);
+    const tx = mtx * Math.sin(alpha);
+    const ty = mty * Math.cos(alpha);
+    const sx = (mtx * Math.rnd(0.1, 0.9)) * Math.sin(alpha);
+    const sy = mty * Math.cos(alpha);
+    const target = { x: Math.round(tx + x), y: Math.round(ty + (y * 1.04)) };
+    const ctrl   = { x: Math.round(sx + x), y: Math.round(sy + (y * Math.rnd(0.55, 0.9))) };
+    const path   = `M${x} ${y}Q${ctrl.x} ${ctrl.y},${target.x} ${target.y}`;
+    const rotate = 'auto' + (target.x > x ? '-reverse' : '');
+    return { path, rotate };
+  }
+
+  function init(elements=60, showPaths=false){
+    const svg   = document.getElementById('pane');
+    const pTpl  = document.getElementById('pfad-template');
+    const oTpl  = document.getElementById('objekt-template');
+
+    for(let i=1;i<=elements;i++){
+      const t = Math.rnd(3, 10);
+      const s = spline(CENTER_X, CENTER_Y, 30, 220);
+
+      const p = pTpl.cloneNode(true);
+      p.id = `pfad${i}`;
+      p.setAttribute('d', s.path);
+      p.style.visibility = showPaths ? 'visible' : 'hidden';
+      svg.appendChild(p);
+
+      const u = oTpl.cloneNode(true);
+      u.id = `objekt${i}`;
+
+      const motion    = u.querySelector('animateMotion');
+      const anims     = u.querySelectorAll('animate');
+      const scaleAnim = u.querySelector('animateTransform');
+
+      motion.setAttribute('path', s.path);
+      motion.setAttribute('rotate', s.rotate);
+      motion.setAttribute('dur', t + 's');
+      motion.setAttribute('begin', '0s');
+
+      anims.forEach(a => a.setAttribute('dur', t + 's'));
+      scaleAnim.setAttribute('dur', t + 's');
+
+      svg.appendChild(u);
+    }
+  }
+
+  const bgm = document.getElementById('bgm');
+  const muteBtn = document.getElementById('muteBtn');
+  bgm.volume = 0.6;
+
+  async function tryPlay(){
+    try{
+      await bgm.play();
+      muteBtn.textContent = '🔊 Audio';
+      muteBtn.setAttribute('aria-pressed','false');
+    }catch(e){
+      muteBtn.textContent = '🔇 Activar audio';
+      muteBtn.setAttribute('aria-pressed','true');
+    }
+  }
+
+  window.addEventListener('load', () => {
+    init(60, false);
+    tryPlay();
+  });
+
+  const unlock = () => { tryPlay(); window.removeEventListener('click', unlock); window.removeEventListener('touchstart', unlock); };
+  window.addEventListener('click', unlock, {once:true});
+  window.addEventListener('touchstart', unlock, {once:true, passive:true});
+
+  document.addEventListener('visibilitychange', () => {
+    if(!document.hidden && !bgm.paused) tryPlay();
+  });
+
+  muteBtn.addEventListener('click', () => {
+    if(bgm.muted || bgm.paused){
+      bgm.muted = false;
+      tryPlay();
+    }else{
+      bgm.muted = true;
+      bgm.pause();
+      muteBtn.textContent = '🔇 Activar audio';
+      muteBtn.setAttribute('aria-pressed','true');
+    }
+  });
+})();
+</script>
+</body>
+</html>

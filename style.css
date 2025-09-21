@@ -1,0 +1,418 @@
+/* ====== BASE ====== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: Arial, Helvetica, sans-serif; background:#000; color:#fff; }
+
+.section {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.bgvideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(.75);
+}
+
+.overlay {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 { text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+
+#set .overlay.overlay-center {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* =====================================================================
+   BOTÓN ESPACIO (MuhammadHasann) — namespaced a #espacio
+   CSS ORIGINAL adaptado a .space-btn y sus .icon-* para evitar conflictos
+   ===================================================================== */
+#espacio .space-btn {
+  position: relative;
+  padding: 15px 45px;
+  background: #fec195;
+  font-size: 17px;
+  font-weight: 500;
+  color: #181818;
+  cursor: pointer;
+  border: 1px solid #fec195;
+  border-radius: 8px;
+  filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.2));
+}
+#espacio .space-btn:hover {
+  border: 1px solid #f3b182;
+  background: linear-gradient(
+    85deg,
+    #fec195,
+    #fcc196,
+    #fabd92,
+    #fac097,
+    #fac39c
+  );
+  animation: wind 2s ease-in-out infinite;
+}
+@keyframes wind {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 50% 100%; }
+  100% { background-position: 0% 50%; }
+}
+#espacio .icon-1 {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 25px;
+  transform-origin: 0 0;
+  transform: rotate(10deg);
+  transition: all 0.5s ease-in-out;
+  filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.3));
+}
+#espacio .space-btn:hover .icon-1 {
+  animation: slay-1 3s cubic-bezier(0.52, 0, 0.58, 1) infinite;
+  transform: rotate(10deg);
+}
+@keyframes slay-1 {
+  0% { transform: rotate(10deg); }
+  50% { transform: rotate(-5deg); }
+  100% { transform: rotate(10deg); }
+}
+#espacio .icon-2 {
+  position: absolute;
+  top: 0;
+  left: 25px;
+  width: 12px;
+  transform-origin: 50% 0;
+  transform: rotate(10deg);
+  transition: all 1s ease-in-out;
+  filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.5));
+}
+#espacio .space-btn:hover .icon-2 {
+  animation: slay-2 3s cubic-bezier(0.52, 0, 0.58, 1) 1s infinite;
+  transform: rotate(0);
+}
+@keyframes slay-2 {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(15deg); }
+  100% { transform: rotate(0); }
+}
+#espacio .icon-3 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  transform-origin: 50% 0;
+  transform: rotate(-5deg);
+  transition: all 1s ease-in-out;
+  filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.5));
+}
+#espacio .space-btn:hover .icon-3 {
+  animation: slay-3 2s cubic-bezier(0.52, 0, 0.58, 1) 1s infinite;
+  transform: rotate(0);
+}
+@keyframes slay-3 {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(-5deg); }
+  100% { transform: rotate(0); }
+}
+
+/* =====================================================================
+   BOTÓN SET (dopekid_9309) — namespaced a #set
+   CSS ORIGINAL con el mismo contenido, prefijado para no afectar otros
+   ===================================================================== */
+#set .comic-brutal-button-container {
+  --primary-color: #ff3d3d;
+  --secondary-color: #3d3dff;
+  --text-color: #000000;
+  --accent-color: #ffef00;
+  --panel-color: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.75);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2em;
+}
+#set .comic-brutal-button {
+  position: relative;
+  font-size: 1.5em;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  transform: rotate(-2deg);
+  transform-origin: center;
+  transition: transform 0.15s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+#set .button-inner {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  padding: 0.8em 1.5em;
+  z-index: 3;
+  overflow: hidden;
+  transform: skew(-3deg, 1deg);
+  transition: transform 0.15s cubic-bezier(0.22, 0.61, 0.36, 1);
+  clip-path: polygon(
+    0% 10%,
+    3% 0%,
+    97% 0%,
+    100% 10%,
+    100% 90%,
+    97% 100%,
+    3% 100%,
+    0% 90%
+  );
+}
+#set .button-text {
+  position: relative;
+  font-weight: 900;
+  font-size: 1.2em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  z-index: 5;
+  color: var(--text-color);
+  text-shadow:
+    0.05em 0.05em 0 var(--panel-color),
+    -0.05em -0.05em 0 var(--panel-color),
+    0.05em -0.05em 0 var(--panel-color),
+    -0.05em 0.05em 0 var(--panel-color);
+  transform: rotate(2deg);
+}
+#set .button-frame {
+  position: absolute;
+  top: -0.3em;
+  left: -0.3em;
+  right: -0.3em;
+  bottom: -0.3em;
+  background-color: var(--accent-color);
+  border: 0.15em solid var(--text-color);
+  z-index: 1;
+  transition: transform 0.15s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+#set .button-shadow {
+  position: absolute;
+  top: 0.4em;
+  left: 0.4em;
+  right: -0.4em;
+  bottom: -0.4em;
+  background-color: var(--shadow-color);
+  z-index: 0;
+  transition: all 0.15s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+#set .halftone-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+    circle at 30% 30%,
+    rgba(0, 0, 0, 0.2) 0.1em,
+    transparent 0.1em
+  );
+  background-size: 0.5em 0.5em;
+  background-position: 0 0;
+  opacity: 0.3;
+  z-index: 2;
+  mix-blend-mode: multiply;
+}
+#set .ink-splatter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  background: radial-gradient(
+      circle at 20% 30%,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.08) 20%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 70% 65%,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.08) 25%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 40% 50%,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.08) 30%,
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.08) 15%,
+      transparent 40%
+    );
+}
+#set .comic-brutal-button:hover { transform: rotate(-1deg) scale(1.05); }
+#set .comic-brutal-button:hover .button-inner {
+  transform: skew(-5deg, 2deg);
+  background-color: var(--secondary-color);
+}
+#set .comic-brutal-button:hover .button-text {
+  color: var(--panel-color);
+  text-shadow:
+    0.05em 0.05em 0 var(--text-color),
+    -0.05em -0.05em 0 var(--text-color),
+    0.05em -0.05em 0 var(--text-color),
+    -0.05em 0.05em 0 var(--text-color);
+}
+#set .comic-brutal-button:hover .button-shadow { transform: translate(0.2em, 0.2em); }
+#set .comic-brutal-button:hover .ink-splatter { opacity: 1; }
+#set .comic-brutal-button:focus { outline: none; }
+#set .comic-brutal-button:focus .button-frame { border-color: var(--secondary-color); }
+#set .comic-brutal-button:active { transform: rotate(0) scale(0.98); }
+#set .comic-brutal-button:active .button-inner { transform: skew(0, 0); }
+#set .comic-brutal-button:active .button-shadow { transform: translate(0.1em, 0.1em); }
+@keyframes burst { 0%{transform:scale(.95)} 50%{transform:scale(1.05)} 100%{transform:scale(1)} }
+#set .comic-brutal-button:active .button-text { animation: burst .3s cubic-bezier(.175,.885,.32,1.275); }
+@keyframes dash { to { stroke-dashoffset: -20; } }
+#set .comic-brutal-button:focus::after {
+  content: "";
+  position: absolute;
+  top: -0.5em;
+  left: -0.5em;
+  right: -0.5em;
+  bottom: -0.5em;
+  border: 0.15em dashed var(--text-color);
+  z-index: 0;
+  animation: dash 1s linear infinite;
+  pointer-events: none;
+}
+#set .comic-brutal-button::before {
+  content: "";
+  position: absolute;
+  top: 0.4em;
+  left: 0.8em;
+  width: 1em;
+  height: 1em;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+#set .comic-brutal-button:hover::before { opacity: 0.7; }
+@keyframes action-lines {
+  0% { opacity: 0; transform: scale(0.7); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.2); }
+}
+#set .comic-brutal-button:active::before {
+  content: "";
+  position: absolute;
+  top: -1em; left: -1em; right: -1em; bottom: -1em;
+  background-image: radial-gradient(var(--text-color) 0%, transparent 70%),
+    repeating-conic-gradient(transparent 0%, transparent 5%, var(--text-color) 5%, var(--text-color) 6%);
+  opacity: 0; z-index: 6; mix-blend-mode: overlay; pointer-events: none;
+  animation: action-lines 0.5s ease-out forwards;
+}
+
+/* =====================================================================
+   BOTÓN CAMPO (yaroslavas2001) — namespaced a #campo
+   CSS ORIGINAL adaptado a .flower-btn
+   ===================================================================== */
+#campo .flower-btn {
+  height: 4em;
+  width: 12em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0px solid black;
+  cursor: pointer;
+}
+#campo .wrapper {
+  height: 2em;
+  width: 8em;
+  position: relative;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#campo .text {
+  font-size: 17px;
+  z-index: 1;
+  color: #000;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.7);
+  transition: all 0.5s ease;
+}
+#campo .flower {
+  display: grid;
+  grid-template-columns: 1em 1em;
+  position: absolute;
+  transition: grid-template-columns 0.8s ease;
+}
+#campo .flower1 { top: -12px; left: -13px; transform: rotate(5deg); }
+#campo .flower2 { bottom: -5px; left: 8px; transform: rotate(35deg); }
+#campo .flower3 { bottom: -15px; transform: rotate(0deg); }
+#campo .flower4 { top: -14px; transform: rotate(15deg); }
+#campo .flower5 { right: 11px; top: -3px; transform: rotate(25deg); }
+#campo .flower6 { right: -15px; bottom: -15px; transform: rotate(30deg); }
+#campo .petal {
+  height: 1em;
+  width: 1em;
+  border-radius: 40% 70% / 7% 90%;
+  background: linear-gradient(#07a6d7, #93e0ee);
+  border: 0.5px solid #96d1ec;
+  z-index: 0;
+  transition: width 0.8s ease, height 0.8s ease;
+}
+#campo .two { transform: rotate(90deg); }
+#campo .three { transform: rotate(270deg); }
+#campo .four { transform: rotate(180deg); }
+#campo .flower-btn:hover .petal {
+  background: linear-gradient(#0761d7, #93bdee);
+  border: 0.5px solid #96b4ec;
+}
+#campo .flower-btn:hover .flower { grid-template-columns: 1.5em 1.5em; }
+#campo .flower-btn:hover .flower .petal { width: 1.5em; height: 1.5em; }
+#campo .flower-btn:hover .text { background: rgba(255, 255, 255, 0.4); }
+
+#campo .flower-btn:hover div.flower1 { animation: 15s linear 0s normal none infinite running flower1; }
+@keyframes flower1 { 0% { transform: rotate(5deg); } 100% { transform: rotate(365deg); } }
+
+#campo .flower-btn:hover div.flower2 { animation: 13s linear 1s normal none infinite running flower2; }
+@keyframes flower2 { 0% { transform: rotate(35deg); } 100% { transform: rotate(-325deg); } }
+
+#campo .flower-btn:hover div.flower3 { animation: 16s linear 1s normal none infinite running flower3; }
+@keyframes flower3 { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+#campo .flower-btn:hover div.flower4 { animation: 17s linear 1s normal none infinite running flower4; }
+@keyframes flower4 { 0% { transform: rotate(15deg); } 100% { transform: rotate(375deg); } }
+
+#campo .flower-btn:hover div.flower5 { animation: 20s linear 1s normal none infinite running flower5; }
+@keyframes flower5 { 0% { transform: rotate(25deg); } 100% { transform: rotate(-335deg); } }
+
+#campo .flower-btn:hover div.flower6 { animation: 15s linear 1s normal none infinite running flower6; }
+@keyframes flower6 { 0% { transform: rotate(30deg); } 100% { transform: rotate(390deg); } }
